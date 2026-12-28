@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vdb-mariadb-migrate"
+version = "0.1.0"
+description = "Check MySQL schemas for MariaDB compatibility, translate PostgreSQL DDL to MariaDB and print migration runbooks for HiTechCloud vDB MariaDB"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "HiTechCloud" }]
+dependencies = ["PyMySQL[rsa]>=1.1"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Database",
+  "Environment :: Console",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.scripts]
+vdb-migrate = "vdb_migrate.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/hitechcloudvn/vdb-mariadb-migrate"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["pymysql", "pymysql.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+markers = ["integration: needs running MariaDB/MySQL servers (TEST_* env vars)"]
+addopts = "-m 'not integration'"
+pythonpath = ["src"]
