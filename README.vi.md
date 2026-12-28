@@ -106,9 +106,8 @@ hình được replication chiều vào hay không), kiểm chứng, rollback v�
 
 * Đặt mua và lấy thông tin kết nối trong cổng khách hàng https://my.hitechcloud.vn; giá
   xem trên [trang sản phẩm](https://hitechcloud.vn/vdb-mariadb/).
-* vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8. Hiện form
-  đặt hàng qua API/Terraform chỉ có mã tuỳ chọn cho 11.4 và 10.11 — với 11.8 hãy chọn
-  trong cổng khách hàng hoặc liên hệ bộ phận hỗ trợ.
+* vDB MariaDB cung cấp 11.8 LTS, 11.4 LTS và 10.11 LTS; MariaDB Vector cần 11.8. Bản 11.8
+  LTS đã chọn được trong form đặt hàng và API.
 * Luôn kết nối bằng TLS với chứng chỉ CA lấy từ cổng khách hàng.
 
 ## Phát triển

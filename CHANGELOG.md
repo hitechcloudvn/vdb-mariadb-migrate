@@ -2,6 +2,11 @@
 
 All notable changes to this project are documented here. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+- Runbook and README: MariaDB 11.8 LTS is selectable in the vDB order form and API.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added

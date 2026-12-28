@@ -52,7 +52,7 @@ def test_plan_small_postgres_dump_and_load() -> None:
     text = runbook(PlanInput("postgres", 2, 120, "11.8"))
     assert "Strategy: **dump-and-load**" in text
     assert "vdb-migrate pg-ddl schema.pg.sql --target 11.8" in text
-    assert "choose it in the customer portal or ask support" in text
+    assert "MariaDB 11.8 LTS\n    (selectable in the order form and API" in text
 
 
 def test_plan_cli(capsys: pytest.CaptureFixture[str]) -> None:

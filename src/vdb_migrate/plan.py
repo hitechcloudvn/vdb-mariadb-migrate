@@ -57,12 +57,9 @@ def _header(p: PlanInput) -> str:
 
 
 def _order(p: PlanInput) -> str:
-    target_note = (
-        "  * MariaDB 11.8 LTS: choose it in the customer portal or ask support (the API/"
-        "Terraform order form currently lists 11.4 and 10.11 only).\n"
-        if p.target == "11.8"
-        else f"  * `db_engine_version`: MariaDB {p.target} LTS\n"
-    )
+    target_note = f"  * `db_engine_version`: MariaDB {p.target} LTS\n"
+    if p.target == "11.8":
+        target_note += "    (selectable in the order form and API; needed for MariaDB Vector)\n"
     return (
         "\n## 1. Order the target\n\n"
         f"Order vDB MariaDB in {PORTAL} (or with "

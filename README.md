@@ -107,8 +107,7 @@ your service), verification, rollback and a checklist.
 * Order and connection details: customer portal https://my.hitechcloud.vn; prices on the
   [product page](https://hitechcloud.vn/en/vdb-mariadb/).
 * vDB MariaDB offers 11.8 LTS, 11.4 LTS and 10.11 LTS; MariaDB Vector needs 11.8.
-  Through the API/Terraform order form only 11.4 and 10.11 have option ids today — for
-  11.8 choose it in the portal or ask support.
+  11.8 LTS is selectable in the order form and API.
 * Always connect with TLS and the CA certificate from the portal.
 
 ## Development
