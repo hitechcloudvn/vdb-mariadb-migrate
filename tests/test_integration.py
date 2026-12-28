@@ -112,12 +112,11 @@ def test_suggested_collations_exist() -> None:
     assert suggestions
     conn = mariadb()
     with conn.cursor() as cur:
-        for coll in suggestions:
-            cur.execute(
-                "SELECT COUNT(*) FROM information_schema.COLLATIONS WHERE COLLATION_NAME = %s",
-                (coll,),
-            )
-            assert cur.fetchone()[0] == 1, coll
+        for coll in sorted(suggestions):
+            # Full utf8mb4_uca1400_* names are resolved by the server; I_S.COLLATIONS lists
+            # the character-set-independent uca1400_* names, so use the collation instead.
+            cur.execute(f"SELECT _utf8mb4'Đà Nẵng' COLLATE {coll} = _utf8mb4'da nang'")
+            assert cur.fetchone()[0] in (0, 1), coll
 
 
 @pytest.fixture(scope="module")
