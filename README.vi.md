@@ -1,14 +1,22 @@
-> [English](README.md) | **Tiếng Việt**
+<p align="center"><img src="docs/presentation/images/banner-vi.png" alt="Chuyển MySQL, PostgreSQL sang MariaDB: Kiểm tra schema MySQL, chuyển DDL PostgreSQL và in runbook chuyển sang MariaDB"></p>
 
-# vdb-mariadb-migrate
+# Chuyển MySQL, PostgreSQL sang MariaDB
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml)
+[English](README.md) · **Tiếng Việt**
 
-> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB
-> Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+Công cụ dòng lệnh cho lập trình viên và người quản trị chuẩn bị chuyển database sang MariaDB, nhất là HiTechCloud vDB MariaDB (11.8, 11.4 hoặc 10.11 LTS). `vdb-migrate` đọc schema, liệt kê chỗ không chạy được kèm cách sửa, và in các bước di chuyển. Công cụ không chép dữ liệu: bạn tự chạy dump và nạp. Cần Python 3.10 trở lên.
 
-`vdb-migrate` giúp bạn chuyển cơ sở dữ liệu sang MariaDB — đặc biệt là sang
-**HiTechCloud vDB MariaDB** (MariaDB được quản lý, phiên bản 11.8 LTS, 11.4 LTS và 10.11 LTS):
+> Dự án độc lập của HiTechCloud. Không phải sản phẩm chính thức của, và không được MariaDB Foundation hay MariaDB plc bảo trợ. MariaDB là nhãn hiệu của MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [tính năng, luồng xử lý, thành phần](docs/presentation/SHOWCASE.vi.md) · **Bài giới thiệu**: [PowerPoint](docs/presentation/vdb-mariadb-migrate-vi.pptx), [PDF](docs/presentation/vdb-mariadb-migrate-vi.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-vi.png" alt="Ba lệnh: Kiểm tra MySQL; Collation tiếng Việt; DDL PostgreSQL; Runbook di chuyển; Tệp dump hoặc máy chủ; Dùng được trong CI"></p>
+
+## Cách hoạt động
+
+<p align="center"><img src="docs/presentation/images/flow-vi.png" alt="Xuất schema → Kiểm tra hoặc chuyển → Sửa schema → Lập kế hoạch → Di chuyển"></p>
+
+## Các lệnh
 
 | Lệnh | Chức năng |
 |---|---|
@@ -87,7 +95,7 @@ trên bảng), `ALTER TABLE ... ADD CONSTRAINT` (PK/UNIQUE/FK/CHECK), sequence c
 | `vector(n)` (pgvector) | `VECTOR(n)` trên 11.8; báo lỗi trên 10.11/11.4 |
 
 Function, trigger, view, policy, index GIN/GiST, index biểu thức và index UNIQUE một phần
-được báo cáo và bỏ qua — cần chuyển thủ công. Cảnh báo in ra stderr; với `--strict` lệnh
+được báo cáo và bỏ qua, bạn cần chuyển thủ công. Cảnh báo in ra stderr; với `--strict` lệnh
 trả mã `1` khi có lỗi.
 
 ### Runbook
@@ -99,7 +107,7 @@ vdb-migrate plan --source mysql --size-gb 120 --downtime-min 30 --target 11.4 --
 In ra Markdown: nên chọn tuỳ chọn đặt hàng vDB nào, các bước kiểm tra tương thích, schema
 và dữ liệu (`mysqldump --single-transaction --source-data=2`, hoặc xuất CSV với
 PostgreSQL), cách chuyển đổi (dump rồi nạp, hoặc đồng bộ bằng replication khi thời gian
-dừng cho phép ngắn hơn thời gian nạp — hãy hỏi bộ phận hỗ trợ xem dịch vụ của bạn có cấu
+dừng cho phép ngắn hơn thời gian nạp: hãy hỏi bộ phận hỗ trợ xem dịch vụ của bạn có cấu
 hình được replication chiều vào hay không), kiểm chứng, rollback và checklist.
 
 ## Lưu ý về vDB MariaDB
@@ -112,6 +120,8 @@ hình được replication chiều vào hay không), kiểm chứng, rollback v�
 
 ## Phát triển
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml)
+
 ```sh
 pip install -e '.[dev]'
 ruff check . && ruff format --check . && mypy && pytest
@@ -123,4 +133,8 @@ MariaDB **10.11, 11.4 và 11.8** (FK, CHECK, UNIQUE, giá trị mặc định, t
 
 ## Giấy phép
 
-Apache-2.0 — xem [LICENSE](LICENSE).
+Apache-2.0, xem [LICENSE](LICENSE).
+
+## Tài liệu dự án
+
+[Giấy phép](LICENSE) · [Thông báo pháp lý](NOTICE) · [Chính sách bảo mật](SECURITY.md) · [Đóng góp](CONTRIBUTING.md) · [Quy tắc ứng xử](CODE_OF_CONDUCT.md) · [Hỗ trợ](SUPPORT.md) · [Nhật ký thay đổi](CHANGELOG.md)
