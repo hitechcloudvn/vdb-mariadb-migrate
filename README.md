@@ -1,14 +1,22 @@
-> **English** | [Tiếng Việt](README.vi.md)
+<p align="center"><img src="docs/presentation/images/banner-en.png" alt="Migrate to MariaDB from MySQL or PostgreSQL: Check a MySQL schema, translate PostgreSQL DDL and print a runbook for moving to MariaDB"></p>
 
-# vdb-mariadb-migrate
+# Migrate to MariaDB from MySQL or PostgreSQL
 
-[![CI](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml)
+**English** · [Tiếng Việt](README.vi.md)
 
-> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the
-> MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+A command line tool for developers and administrators who plan to move a database to MariaDB, in particular to HiTechCloud vDB MariaDB (11.8, 11.4 or 10.11 LTS). `vdb-migrate` reads a schema, lists what will not work with a suggested fix, and prints the steps for the move. It does not copy your data: you run the dump and load yourself. Python 3.10 or later.
 
-`vdb-migrate` helps you move a database to MariaDB — in particular to
-**HiTechCloud vDB MariaDB** (managed MariaDB 11.8 LTS, 11.4 LTS and 10.11 LTS):
+> Independent project by HiTechCloud. Not an official product of, and not endorsed by, the MariaDB Foundation or MariaDB plc. MariaDB is a trademark of MariaDB plc / MariaDB Foundation.
+
+**Showcase**: [features, flow, components](docs/presentation/SHOWCASE.md) · **Overview deck**: [PowerPoint](docs/presentation/vdb-mariadb-migrate-en.pptx), [PDF](docs/presentation/vdb-mariadb-migrate-en.pdf)
+
+<p align="center"><img src="docs/presentation/images/features-en.png" alt="Three commands: MySQL checks; Vietnamese collation; PostgreSQL DDL; Migration runbook; Dump file or live server; Usable in CI"></p>
+
+## How it works
+
+<p align="center"><img src="docs/presentation/images/flow-en.png" alt="Export the schema → Check or translate → Fix the schema → Plan → Move"></p>
+
+## Commands
 
 | Command | What it does |
 |---|---|
@@ -87,7 +95,7 @@ constraints), `ALTER TABLE ... ADD CONSTRAINT` (PK/UNIQUE/FK/CHECK), sequences b
 | `vector(n)` (pgvector) | `VECTOR(n)` on 11.8; error on 10.11/11.4 |
 
 Functions, triggers, views, policies, GIN/GiST indexes, expression and partial unique
-indexes are reported and skipped — port them by hand. Warnings go to stderr; with
+indexes are reported and skipped; port them by hand. Warnings go to stderr; with
 `--strict` the command exits `1` on errors.
 
 ### Runbook
@@ -99,7 +107,7 @@ vdb-migrate plan --source mysql --size-gb 120 --downtime-min 30 --target 11.4 --
 Prints Markdown: which vDB order options to pick, compatibility checks, schema + data
 steps (`mysqldump --single-transaction --source-data=2`, or CSV export for PostgreSQL),
 the cutover (dump-and-load, or replication-based catch-up when the downtime budget is
-shorter than the load — ask support whether inbound replication can be configured on
+shorter than the load: ask support whether inbound replication can be configured on
 your service), verification, rollback and a checklist.
 
 ## vDB MariaDB notes
@@ -112,6 +120,8 @@ your service), verification, rollback and a checklist.
 
 ## Development
 
+[![CI](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml/badge.svg)](https://github.com/hitechcloudvn/vdb-mariadb-migrate/actions/workflows/ci.yml)
+
 ```sh
 pip install -e '.[dev]'
 ruff check . && ruff format --check . && mypy && pytest
@@ -123,4 +133,8 @@ MariaDB **10.11, 11.4 and 11.8** containers (FK, CHECK, UNIQUE, defaults, vector
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+Apache-2.0, see [LICENSE](LICENSE).
+
+## Project documents
+
+[License](LICENSE) · [Notices](NOTICE) · [Security policy](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Support](SUPPORT.md) · [Changelog](CHANGELOG.md)
